@@ -1,0 +1,340 @@
+/* ======== استيراد الخطوط والتصميم الموحد ======== */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap');
+
+/* ======== الأساسيات والتصميم الداكن ======== */
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #111; /* خلفية داكنة جداً */
+    color: gold; 
+    text-align: center;
+    margin: 0;
+    padding: 20px 0;
+}
+
+/* ======== العنوان (Header) ======== */
+header {
+    background: linear-gradient(135deg, #1e1e1e, #333);
+    padding: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    color: gold;
+    box-shadow: 0px 4px 10px rgba(255, 215, 0, 0.3);
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* ======== الحاوية الرئيسية ======== */
+.container {
+    display: flex;
+    justify-content: center;
+    padding: 0 10px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ======== الكروت (Card) ======== */
+.card {
+    background: #222; 
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    border: 1px solid gold; 
+    box-sizing: border-box; 
+    text-align: right;
+    flex-grow: 1;
+}
+
+.card h2 {
+    color: white; 
+    border-bottom: 2px solid gold;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 22px;
+}
+
+.full-width {
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* ======== حقول الإدخال والبحث ======== */
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 2px solid gold;
+    background-color: #333; 
+    color: gold;
+    border-radius: 10px;
+    font-size: 16px;
+    text-align: right;
+    margin-bottom: 15px;
+}
+
+/* ======== تنسيق الجدول ======== */
+.table-responsive {
+    overflow-x: auto; 
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    border-radius: 10px;
+    overflow: hidden;
+    min-width: 600px; 
+}
+
+table th, table td {
+    padding: 12px;
+    border: 1px solid #444;
+    font-size: 14px;
+    text-align: center;
+    white-space: nowrap; 
+}
+
+table th {
+    background: gold;
+    color: black;
+    font-weight: bold;
+}
+
+table td {
+    background: #333;
+    color: white;
+}
+
+table tr:nth-child(even) td {
+    background-color: #2b2b2b;
+}
+
+/* زر عرض الفاتورة */
+.view-btn {
+    background-color: #3498db; /* أزرق */
+    color: white;
+    width: auto;
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+}
+.view-btn:hover {
+    background-color: #2980b9;
+}
+
+
+/* ======== تنسيق الـ Modal (نافذة الفاتورة) ======== */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 100; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.8);
+    padding-top: 20px; /* تقليل المسافة من الأعلى */
+}
+
+.modal-content {
+    background-color: #222;
+    margin: 5% auto; /* زيادة هامش علوي وسفلي */
+    padding: 25px; /* زيادة المساحة الداخلية قليلاً */
+    border: 2px solid gold;
+    width: 90%; 
+    max-width: 450px; /* 🚨 **تقليل أقصى عرض للـ Modal** */
+    position: relative;
+    text-align: right;
+    border-radius: 15px;
+}
+
+.modal-content h2 {
+    color: white;
+    font-size: 24px;
+    border-bottom: 2px solid gold;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.modal-content h3 {
+    color: white;
+    font-size: 20px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+
+.close-btn {
+    color: gold;
+    float: left; 
+    font-size: 32px; /* تكبير زر الإغلاق */
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+}
+
+.close-btn:hover, .close-btn:focus {
+    color: white;
+    text-decoration: none;
+}
+
+/* تفاصيل رأس الفاتورة */
+#invoice-details-header {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed #444;
+}
+#invoice-details-header p {
+    margin: 5px 0;
+    color: white;
+    display: flex; /* لتنظيم النص والقيمة */
+    justify-content: space-between;
+}
+#invoice-details-header strong {
+    color: gold;
+}
+
+/* ملخص الفاتورة */
+#invoice-summary p, #invoice-summary h3 {
+    text-align: left;
+}
+#invoice-summary {
+    margin-top: 25px; /* زيادة المسافة من جدول المنتجات */
+    padding-top: 15px;
+    border-top: 1px dashed #444;
+}
+
+.final-total {
+    color: gold;
+    font-size: 24px;
+    margin-top: 15px;
+    text-align: right;
+}
+
+.print-btn {
+    margin-top: 30px;
+    background-color: #008000; 
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: 0.3s;
+    box-shadow: 0px 4px 8px rgba(0, 128, 0, 0.4);
+}
+
+.print-btn:hover {
+    background-color: #006400;
+    transform: translateY(-2px);
+}
+
+/* 🖨️ تنسيقات خاصة بالطباعة: لجعل الفاتورة تظهر كفـاتورة بيضاء مطبوعة */
+@media print {
+    body, .container, .card, .modal {
+        background: white !important;
+        color: black !important;
+        -webkit-print-color-adjust: exact; /* لضمان طباعة الألوان والخلفيات */
+        print-color-adjust: exact;
+    }
+    header, footer, .close-btn, #print-invoice-btn, #search-invoice, .view-btn, .modal-content .card {
+        display: none !important;
+    }
+    .modal-content {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important; /* إطار خفيف للفاتورة المطبوعة */
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 20px !important; /* هامش داخلي للطباعة */
+        position: static !important;
+        border-radius: 0 !important;
+    }
+    .modal-content h2 {
+        color: black !important;
+        text-align: center !important;
+        border-bottom-color: #ccc !important;
+    }
+    .modal-content h3 {
+        color: black !important;
+        text-align: left !important;
+        font-size: 18px !important;
+    }
+    #invoice-details-header, #invoice-summary {
+        border-color: #ccc !important;
+    }
+    #invoice-details-header p, #invoice-summary p {
+        color: black !important;
+        font-size: 14px !important;
+    }
+    #invoice-details-header strong {
+        color: black !important;
+    }
+    .modal-content table, .modal-content th, .modal-content td {
+        border-color: #ccc !important;
+        color: black !important;
+        background-color: white !important;
+    }
+    .modal-content th {
+        background-color: #f2f2f2 !important;
+        color: black !important;
+    }
+    .final-total {
+        color: black !important;
+        font-size: 22px !important;
+    }
+}
+
+/* ✅ زر العودة للصفحة الرئيسية (Footer) */
+footer {
+    width: 100%;
+    padding: 20px 0;
+}
+.home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, gold, #ffbb00);
+    color: black;
+    padding: 14px 24px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 6px 12px rgba(255, 215, 0, 0.4);
+    border: 2px solid black;
+}
+.home-btn:hover {
+    transform: translateY(-3px);
+}
+
+
+/* ======== تحسينات الجوال (Media Queries) ======== */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    .card {
+        padding: 15px;
+    }
+    table {
+        min-width: 450px; 
+    }
+    table th, table td {
+        font-size: 10px;
+        padding: 8px 4px;
+    }
+    .modal-content {
+        width: 95%; 
+        margin: 10% auto; /* لضمان عدم اختفائها خلف لوحة المفاتيح كثيراً */
+    }
+}

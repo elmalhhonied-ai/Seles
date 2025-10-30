@@ -1,0 +1,235 @@
+/* 🌟 النسخة الذهبية المُصغرة لصفحة المشتريات */
+
+/* 🎨 متغيرات التصميم */
+:root {
+    --gold: #FFD700;
+    --gold-light: #ffbb00;
+    --dark-bg: #0d0d0d;
+    --card-bg: #1E1E1E;
+    --input-bg: #111;
+    --text-color: #fff;
+    --shadow-gold: 0px 3px 10px rgba(255, 215, 0, 0.2); 
+    --gold-gradient: linear-gradient(135deg, var(--gold), var(--gold-light));
+    --transition: all 0.2s ease-in-out; 
+}
+
+/* ✅ تنسيق عام للصفحة */
+body {
+    font-family: "Cairo", sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ✅ الهيدر */
+header {
+    background: linear-gradient(135deg, #1a1a1a, #333);
+    padding: 15px; 
+    font-size: 22px;
+    font-weight: bold;
+    width: 100%;
+    box-shadow: var(--shadow-gold);
+    text-transform: uppercase;
+    border-bottom: 3px solid var(--gold);
+}
+
+/* ✅ الحاوية الرئيسية (MAIN) */
+main {
+    width: 95%; /* تصغير العرض قليلاً */
+    max-width: 1000px; /* تقليل الحد الأقصى */
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ------------------------------------------- */
+/* ✅ أقسام الاستمارات والجداول (.form-section, .invoice-container) */
+/* ------------------------------------------- */
+.form-section, .invoice-container, .invoice-table-container {
+    background: linear-gradient(135deg, var(--card-bg), #292929);
+    padding: 15px; /* تصغير البادينغ */
+    border-radius: 10px;
+    box-shadow: var(--shadow-gold);
+    border: 1px solid var(--gold);
+    text-align: right; /* محاذاة لليمين لأقسام الإدخال */
+}
+
+/* ✅ العناوين */
+.form-section h2, .invoice-container h2, .invoice-table-container h2 {
+    color: var(--gold);
+    font-size: 20px;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* ✅ مجموعة الحقول */
+.form-group {
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+/* ✅ حقول الإدخال والاختيار */
+input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 10px; 
+    margin: 0; 
+    border: 1px solid #444;
+    border-radius: 8px;
+    background: var(--input-bg);
+    color: var(--gold);
+    font-size: 14px; 
+    box-sizing: border-box; 
+    transition: var(--transition);
+}
+
+input:focus, select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+    outline: none;
+}
+
+/* ✅ الأزرار العامة */
+.add-btn, .save-btn, .view-btn, .delete-btn {
+    background: var(--gold-gradient);
+    border: none;
+    padding: 8px 14px; 
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #111;
+    box-shadow: 0px 4px 10px rgba(255, 215, 0, 0.3);
+    transition: var(--transition);
+    margin-top: 5px;
+}
+
+.add-btn:hover, .save-btn:hover, .view-btn:hover {
+    background: #fff;
+    transform: scale(1.03);
+}
+
+/* ✅ زر الحفظ (أخضر) */
+.save-btn {
+    background: linear-gradient(135deg, #4CAF50, #2E7D32);
+    color: white;
+    font-size: 16px;
+    padding: 12px 20px;
+    margin-top: 15px;
+    width: 100%;
+    max-width: 300px;
+    display: block;
+    margin: 15px auto 0 auto;
+}
+.save-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ✅ زر العودة */
+.home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gold-gradient);
+    color: black;
+    padding: 12px 20px;
+    margin: 20px 0;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: var(--transition);
+    box-shadow: 0px 4px 8px rgba(255, 215, 0, 0.3);
+    border: 1px solid black;
+}
+.home-btn:hover {
+    background: linear-gradient(135deg, #fff, #ffdd55);
+    transform: translateY(-2px) scale(1.03);
+}
+
+/* ------------------------------------------- */
+/* 🚨 حل مشكلة تجاوز الجدول (Responsive Table) */
+/* ------------------------------------------- */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto; /* يجعل الجدول قابلاً للتمرير أفقياً */
+    -webkit-overflow-scrolling: touch; /* تحسين التمرير على iOS */
+}
+
+.invoice-container table, .invoice-table-container table {
+    /* 🚨 ضمان أن الجدول أوسع من الحاوية على الجوال */
+    min-width: 800px; 
+    width: 100%; /* يجب أن يكون 100% داخل الحاوية المتجاوبة */
+    max-width: none; 
+
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #222;
+    box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    direction: ltr;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+table th {
+    background: var(--gold-gradient);
+    color: #000;
+    padding: 10px; 
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+table td {
+    background: #2a2a2a;
+    color: white;
+    padding: 8px;
+    font-size: 12px; 
+    border-top: 1px solid var(--gold);
+    text-align: center;
+    transition: var(--transition);
+}
+
+table tr:hover td {
+    background: rgba(255, 215, 0, 0.05);
+}
+
+/* ✅ تنسيق الأزرار الخاصة بالجدول */
+.view-btn { background: #007bff; color: white; margin: 0; padding: 6px 10px; }
+.delete-btn { background: #e74c3c; color: white; margin: 0; padding: 6px 10px; }
+.view-btn:hover, .delete-btn:hover { opacity: 0.9; transform: scale(1.05); }
+
+
+/* ✅ تحسينات للجوال */
+@media (max-width: 600px) {
+    main { width: 100%; margin: 10px auto; gap: 10px; }
+    .form-section, .invoice-container, .invoice-table-container { padding: 10px; }
+    
+    .form-section h2, .invoice-container h2, .invoice-table-container h2 { font-size: 18px; margin-bottom: 10px; }
+    
+    table { font-size: 10px; }
+    table th, table td { padding: 6px; } 
+
+    input[type="text"], input[type="number"], select { font-size: 13px; padding: 8px; }
+
+    .add-btn, .save-btn { font-size: 14px; padding: 10px 15px; }
+    .save-btn { width: 80%; }
+}

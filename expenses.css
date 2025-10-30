@@ -1,0 +1,262 @@
+/* ======== استيراد الخطوط ======== */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap');
+
+/* ======== الأساسيات ======== */
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #121212;
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+/* ======== العنوان (Header) ======== */
+header {
+    background: linear-gradient(135deg, #1e1e1e, #333);
+    padding: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #FFD700;
+    box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+}
+
+/* ======== الحاوية الرئيسية ======== */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px; /* مسافة بين الكروت */
+    padding: 20px; /* مسافة داخلية من جوانب الشاشة للحاوية الكلية */
+    max-width: 1200px; /* أقصى عرض للحاوية على الشاشات الكبيرة */
+    margin: 0 auto; /* توسيط الحاوية */
+}
+
+/* ======== الكروت (Card) ======== */
+.card {
+    background: #1E1E1E;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s;
+    border: 1px solid #333;
+    width: 100%; /* افتراضياً تأخذ العرض الكامل */
+    max-width: 500px; /* أقصى عرض للكارت على الشاشات الكبيرة */
+    text-align: right;
+    box-sizing: border-box; /* للتأكد من أن الـ padding لا يزيد العرض */
+}
+
+.card h2 {
+    color: #FFD700;
+    border-bottom: 2px solid #FFD700;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* توزيع الكروت في صفحة المصروفات على الشاشات الكبيرة */
+.add-expense-form, .expense-list-card {
+    flex-basis: calc(50% - 10px); /* تقريباً نصف العرض مع مراعاة الـ gap */
+    min-width: 300px; /* لتجنب الانكماش الشديد على أحجام معينة */
+}
+
+
+/* ======== حقول الإدخال ======== */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #ccc;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box; /* مهم جداً لتجنب تجاوز العرض بسبب الـ padding والـ border */
+    border: 1px solid #444;
+    background-color: #2b2b2b;
+    color: white;
+    border-radius: 5px;
+    font-size: 16px;
+    text-align: right;
+    appearance: none; 
+}
+
+/* تنسيق زر الإضافة */
+button {
+    width: 100%;
+    background: linear-gradient(135deg, #FFD700, #ffbb00);
+    color: black;
+    padding: 12px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 20px;
+    box-shadow: 0px 4px 10px rgba(255, 215, 0, 0.3);
+    box-sizing: border-box; /* ليتناسب مع عرض الكارت */
+}
+
+button:hover {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0px 6px 12px rgba(255, 215, 0, 0.5);
+}
+
+/* ======== تنسيق الجدول ======== */
+.table-responsive {
+    overflow-x: auto; /* مهم جداً للتمرير الأفقي على الموبايل */
+    width: 100%; /* لضمان أن الحاوية تأخذ عرض الكارت بالكامل */
+}
+
+table {
+    width: 100%; /* الجدول يأخذ 100% من حاويته */
+    border-collapse: collapse;
+    margin-top: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+    min-width: 400px; /* لضمان وضوح الجدول على الموبايل والسماح بالتمرير */
+}
+
+table th, table td {
+    padding: 10px;
+    border: 1px solid #333;
+    font-size: 14px;
+    text-align: right;
+    white-space: nowrap; /* منع انقسام النص في الخلايا */
+}
+
+table th {
+    background: #FFD700;
+    color: black;
+    font-weight: bold;
+    text-align: center;
+}
+
+table td {
+    background: #1e1e1e;
+}
+
+table tr:nth-child(even) td {
+    background-color: #2b2b2b;
+}
+
+/* زر الحذف داخل الجدول */
+table button {
+    width: auto;
+    padding: 5px 10px;
+    margin: 0;
+    background-color: #e74c3c;
+    color: white;
+    font-size: 14px;
+    box-shadow: none;
+}
+table button:hover {
+    background-color: #c0392b;
+    transform: none;
+}
+
+
+/* ✅ زر العودة للصفحة الرئيسية (Footer) */
+.home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FFD700, #ffbb00);
+    color: black;
+    padding: 14px 24px;
+    margin-top: 30px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 6px 12px rgba(255, 215, 0, 0.4);
+    border: 2px solid black;
+}
+
+.home-btn:hover {
+    background: linear-gradient(135deg, #fff, #ffdd55);
+    color: black;
+    transform: translateY(-3px);
+}
+
+/* ======== تحسينات الجوال (Media Queries) ======== */
+@media (max-width: 768px) {
+    /* 🚨 تعديلات مهمة هنا 🚨 */
+    .container {
+        flex-direction: column; /* الكروت تتكدس عمودياً */
+        gap: 15px; /* مسافة بين الكروت */
+        padding: 10px; /* مسافة داخلية من جوانب الشاشة للحاوية الكلية */
+        align-items: center; /* توسيط الكروت في المنتصف */
+    }
+    
+    .card {
+        max-width: 95%; /* أقصى عرض للكارت (95% من عرض الشاشة) */
+        width: 95%; /* تأخذ 95% من عرض الشاشة لترك مسافة من الجوانب */
+        flex-basis: auto; /* ترك المتصفح يحدد الأساس */
+        padding: 15px; /* تصغير المسافة الداخلية للكارت */
+        margin: 0 auto; /* توسيط الكارت نفسه */
+    }
+
+    /* تصغير حجم خط العنوان */
+    header h1 {
+        font-size: 20px;
+    }
+
+    .card h2 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        font-size: 14px;
+    }
+
+    input, select, button {
+        font-size: 15px;
+        padding: 10px;
+    }
+    
+    /* تصغير خطوط الجدول وأزرار الحذف */
+    table th, table td {
+        font-size: 12px;
+        padding: 8px;
+    }
+    table button {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+
+    .home-btn {
+        font-size: 16px;
+        padding: 12px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* المزيد من التصغير للشاشات الأصغر جداً */
+    .card {
+        padding: 10px;
+    }
+    header h1 {
+        font-size: 18px;
+    }
+    .card h2 {
+        font-size: 16px;
+    }
+    input, select, button {
+        font-size: 14px;
+        padding: 8px;
+    }
+    .home-btn {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+}

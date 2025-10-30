@@ -1,0 +1,254 @@
+/* ✅ إعدادات الصفحة العامة */
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #0d0d0d; /* نفس خلفية صفحة البيع */
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ✅ تصميم الهيدر */
+header {
+    background: linear-gradient(135deg, #1a1a1a, #333); /* نفس خلفية صفحة البيع */
+    padding: 20px;
+    font-size: 24px;
+    width: 100%;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0px 5px 15px rgba(255, 215, 0, 0.3);
+    border-bottom: 3px solid #FFD700;
+}
+
+/* ✅ حاوية الكروت */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* ✅ تصميم الكارت (موحد مع صفحة البيع) */
+.card {
+    background: linear-gradient(135deg, #1E1E1E, #292929);
+    padding: 20px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 800px;
+    box-shadow: 0px 5px 15px rgba(255, 215, 0, 0.3);
+    border: 2px solid #FFD700;
+    margin-top: 15px;
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+}
+
+.card h2 {
+    color: #FFD700;
+    font-size: 22px;
+    text-transform: uppercase;
+}
+
+
+/* ✅ تنسيق البحث عن العميل */
+#search-client {
+    width: 80%;
+    max-width: 350px;
+    padding: 12px;
+    border: 2px solid #FFD700;
+    border-radius: 8px;
+    background: #333;
+    color: white;
+    font-size: 16px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+#search-client:focus {
+    border-color: white;
+    outline: none;
+    transform: scale(1.02);
+}
+
+/* ✅ قائمة الاقتراحات */
+.suggestions {
+    background: #222;
+    border: 1px solid #FFD700;
+    color: white;
+    border-radius: 8px;
+    display: none;
+    max-height: 150px;
+    overflow-y: auto;
+    position: relative; /* عشان تظهر تحت الإدخال في الـ card */
+    width: 80%;
+    max-width: 350px;
+    margin: 5px auto 0;
+    list-style: none;
+    padding: 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* ✅ تصحيح: استهداف عنصر li */
+.suggestions li { 
+    padding: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: right;
+    border-bottom: 1px solid #333;
+}
+
+.suggestions li:last-child {
+    border-bottom: none;
+}
+
+.suggestions li:hover {
+    background: #FFD700;
+    color: black;
+}
+
+/* ✅ زر إضافة العميل */
+#add-client {
+    background: linear-gradient(135deg, #1a7c50, #27ae60);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    display: none;
+    margin-top: 10px;
+    width: 80%;
+    max-width: 250px;
+}
+
+#add-client:hover {
+    background: linear-gradient(135deg, #2ecc71, #1abc9c);
+    transform: scale(1.05);
+}
+
+/* ✅ تنسيق الجدول */
+table {
+    width: 90%;
+    max-width: 600px;
+    border-collapse: collapse;
+    margin: 20px auto;
+    background: #1E1E1E;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.2);
+}
+
+th, td {
+    border: 1px solid #333;
+    padding: 12px;
+    text-align: center;
+    font-size: 16px;
+}
+
+th {
+    background-color: #333;
+    color: #FFD700;
+}
+
+/* ✅ إدخال المبلغ */
+#paid-amount {
+    width: 200px;
+    padding: 10px;
+    margin: 15px;
+    text-align: center;
+    font-size: 18px;
+    border: 2px solid #FFD700;
+    border-radius: 8px;
+    background: #222;
+    color: white;
+    transition: 0.3s;
+}
+
+/* ✅ أزرار الدفع (إتمام الدفع) */
+button {
+    background: linear-gradient(135deg, #FFD700, #ffbb00);
+    border: none;
+    color: black;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s;
+    margin-top: 15px;
+    width: 250px;
+}
+
+button:hover {
+    background-color: white;
+    color: black;
+    transform: scale(1.05);
+}
+
+/* ✅ زر العودة للصفحة الرئيسية */
+.home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FFD700, #ffbb00);
+    color: black;
+    padding: 14px 24px;
+    margin-top: 30px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 6px 12px rgba(255, 215, 0, 0.4);
+    border: 2px solid black;
+    position: relative;
+    overflow: hidden;
+}
+
+.home-btn:hover {
+    background: linear-gradient(135deg, #fff, #ffdd55);
+    color: black;
+    transform: translateY(-3px) scale(1.05);
+}
+
+/* ✅ تنسيق طريقة الدفع (Radio Buttons) */
+label input[type="radio"] {
+    width: auto;
+    margin: 0 5px 0 15px;
+    transform: scale(1.5);
+}
+
+/* ✅ تحسينات للجوال */
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    table {
+        font-size: 12px;
+        width: 100%;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    #search-client, #paid-amount, button, #add-client {
+        width: 90%;
+        max-width: 90%;
+    }
+
+    .home-btn {
+        font-size: 16px;
+        padding: 12px 20px;
+    }
+}

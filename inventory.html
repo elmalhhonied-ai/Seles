@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المخزون</title>
+    <link rel="stylesheet" href="inventory.css"> 
+</head>
+<body>
+
+    <header>
+        <h1>📦 إدارة المخزون</h1>
+    </header>
+
+    <main class="container"> 
+        <div class="card add-product-form"> 
+            <h2>➕ إضافة منتج جديد</h2>
+            <input type="text" id="product-name" placeholder="🔤 اسم المنتج">
+            <input type="number" id="product-barcode" placeholder="🔢 الباركود (مطلوب)"> 
+            <input type="number" id="product-cost-price" placeholder="💰 سعر التكلفة">
+            <input type="number" id="product-sale-price" placeholder="💰 سعر البيع">
+            <input type="number" id="product-quantity" placeholder="📦 الكمية">
+            
+            <button id="add-product">✅ إضافة المنتج</button>
+        </div>
+
+        <div class="card product-list-card"> 
+            <h2>📋 قائمة المنتجات</h2>
+            
+            <div style="margin-bottom: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+                <input type="text" id="barcode-input" placeholder="مسح الباركود للبحث..." style="max-width: 250px; flex-grow: 1;">
+                <input type="text" id="search-input" placeholder="بحث بالاسم..." style="max-width: 250px; flex-grow: 1;">
+            </div>
+            
+                        <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المنتج</th> 
+                            
+                            <th>الباركود</th>
+                            <th>عرض</th>
+                            
+                            <th>إجراء</th> 
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-list"></tbody>
+                </table>
+            </div>
+
+
+        <footer>
+            <a href="index.html" class="home-btn">🔙 العودة للصفحة الرئيسية</a>
+        </footer>
+    </main>
+    
+    <div id="editModal" class="modal">
+        <div class="modal-content card">
+            <span class="close-btn" id="closeModal">&times;</span> 
+            <h2>✏️ تعديل بيانات المنتج</h2>
+            
+            <input type="hidden" id="edit-product-index"> 
+            
+            <input type="text" id="edit-product-name" placeholder="🔤 اسم المنتج">
+            <input type="number" id="edit-product-barcode" placeholder="🔢 الباركود (مطلوب)"> 
+            <input type="number" id="edit-product-cost-price" placeholder="💰 سعر التكلفة">
+            <input type="number" id="edit-product-sale-price" placeholder="💰 سعر البيع">
+            <input type="number" id="edit-product-quantity" placeholder="📦 الكمية">
+            
+            <button id="save-edit-product">💾 حفظ التعديلات</button>
+        </div>
+    </div>
+
+    <script src="inventory.js"></script>
+</body>
+</html>

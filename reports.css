@@ -1,0 +1,166 @@
+/* ======== استيراد الخطوط ======== */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap');
+
+/* ======== الأساسيات ======== */
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #121212;
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+/* ======== العنوان ======== */
+header {
+    background: linear-gradient(135deg, #1e1e1e, #333);
+    padding: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+    color: #FFD700;
+}
+
+/* ======== الحاوية الرئيسية ======== */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* ======== الكروت (تقارير المشتريات، المبيعات، المصروفات) ======== */
+.card {
+    background: #1E1E1E;
+    padding: 20px;
+    border-radius: 12px;
+    width: 350px;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* توسيط المحتوى أفقيًا */
+    justify-content: space-between; /* توزيع المحتوى بشكل متناسق */
+    box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+    border: 2px solid #FFD700;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* ======== العناوين داخل الكروت ======== */
+h2 {
+    color: #FFD700;
+    margin-bottom: 10px;
+}
+
+/* ======== البحث ======== */
+input {
+    width: 90%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #FFD700;
+    border-radius: 5px;
+    text-align: center;
+}
+
+/* ======== تنسيق الجداول داخل الكروت ======== */
+.card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: auto;
+    display: table;
+}
+
+/* ======== تحسينات خاصة بكروت المشتريات والمبيعات ======== */
+.card.purchases-card table,
+.card.sales-card table {
+    width: 95%;
+    margin: 0 auto;
+    display: table;
+}
+
+/* ======== تعديل شكل الجدول ======== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+table th, table td {
+    padding: 10px;
+    border: 1px solid #FFD700;
+    font-size: 14px;
+    text-align: center;
+}
+
+table th {
+    background: #222;
+    color: #FFD700;
+}
+
+/* ======== تصغير حجم الخط داخل الجداول في الهواتف ======== */
+@media (max-width: 768px) {
+    table th, table td {
+        font-size: 12px;
+        padding: 8px;
+    }
+}
+
+/* ======== المجموع الإجمالي لكل تقرير ======== */
+.total {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #FFD700;
+}
+
+/* ✅ زر العودة للصفحة الرئيسية */
+.home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FFD700, #ffbb00);
+    color: black;
+    padding: 14px 24px;
+    margin-top: 30px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 6px 12px rgba(255, 215, 0, 0.4);
+    border: 2px solid black;
+    position: relative;
+    overflow: hidden;
+}
+
+.home-btn:hover {
+    background: linear-gradient(135deg, #fff, #ffdd55);
+    color: black;
+    transform: translateY(-3px) scale(1.05);
+}
+
+.home-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0px 3px 8px rgba(255, 215, 0, 0.3);
+}
+
+/* ✅ تحسينات للجوال */
+@media (max-width: 600px) {
+    .table-container {
+        width: 90%;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    table th, table td {
+        padding: 8px;
+    }
+
+    .home-btn {
+        font-size: 16px;
+        padding: 12px 20px;
+    }
+}

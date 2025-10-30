@@ -1,0 +1,254 @@
+/* 🌟 النسخة الذهبية المُصغرة لصفحة البيع */
+
+/* 🎨 متغيرات التصميم */
+:root {
+    --gold: #FFD700;
+    --gold-light: #ffbb00;
+    --dark-bg: #0d0d0d;
+    --card-bg: #1E1E1E;
+    --input-bg: #111;
+    --text-color: #fff;
+    --shadow-gold: 0px 3px 10px rgba(255, 215, 0, 0.2); 
+    --gold-gradient: linear-gradient(135deg, var(--gold), var(--gold-light));
+    --transition: all 0.2s ease-in-out; 
+}
+
+/* ✅ تنسيق عام للصفحة */
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ✅ الهيدر */
+header {
+    background: linear-gradient(135deg, #1a1a1a, #333);
+    padding: 15px; /* تصغير البادينغ */
+    font-size: 22px;
+    width: 100%;
+    text-transform: uppercase;
+    font-weight: bold;
+    box-shadow: var(--shadow-gold);
+    border-bottom: 3px solid var(--gold);
+}
+
+/* ✅ حاوية الكروت */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    width: 95%;
+    max-width: 300px;
+}
+
+/* ✅ تصميم الكارت */
+.card {
+    background: linear-gradient(135deg, var(--card-bg), #292929);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-gold);
+    border: 1px solid var(--gold);
+    flex-basis: 100%; 
+    max-width: 550px; 
+    flex-grow: 1;
+    margin-bottom: 10px;
+}
+
+.card h2 {
+    color: var(--gold);
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* ✅ حقول الإدخال */
+input[type="text"], input[type="number"] {
+    padding: 10px; 
+    font-size: 14px; 
+    border-radius: 6px;
+    border: 1px solid #444;
+    background-color: var(--input-bg);
+    color: var(--gold);
+    box-sizing: border-box; 
+    transition: var(--transition);
+}
+
+input:focus {
+    border-color: var(--gold-light);
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+    outline: none;
+}
+
+/* ------------------------------------------- */
+/* 🚨 حل مشكلة تجاوز الجدول (Responsive Table) */
+/* ------------------------------------------- */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto; /* يجعل الجدول قابلاً للتمرير أفقياً */
+    -webkit-overflow-scrolling: touch; 
+}
+
+.table-container table {
+    /* ضمان أن الجدول أوسع من الحاوية على الجوال لإظهار شريط التمرير */
+    min-width: 700px; 
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #222;
+    box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    direction: ltr;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+table th {
+    background: var(--gold-gradient);
+    color: #000;
+    padding: 8px; 
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+table td {
+    background: #2a2a2a;
+    color: white;
+    padding: 6px;
+    font-size: 12px; 
+    border-top: 1px solid var(--gold);
+    text-align: center;
+    transition: var(--transition);
+}
+
+table tr:hover td {
+    background: rgba(255, 215, 0, 0.05);
+}
+
+/* ✅ الأزرار العامة */
+button {
+    background: var(--gold-gradient);
+    border: none;
+    padding: 8px 14px; 
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #111;
+    box-shadow: 0px 4px 10px rgba(255, 215, 0, 0.3);
+    transition: var(--transition);
+    margin: 3px;
+}
+
+button:hover {
+    background: #fff;
+    transform: scale(1.03);
+}
+
+/* ✅ زر الحذف */
+.delete-btn { background: #e74c3c; color: white; margin: 0; padding: 6px 10px; }
+.delete-btn:hover { background: #c0392b; transform: scale(1.05); }
+
+/* ✅ زر إضافة للسلة */
+.add-to-cart-btn {
+    background: linear-gradient(135deg, #007bff, #0056b3); 
+    color: white;
+}
+.add-to-cart-btn:hover {
+    background: #fff;
+    color: #007bff;
+}
+
+/* ✅ قسم الإجمالي */
+h3 {
+    color: var(--gold-light);
+    font-size: 20px;
+    margin: 15px 0 10px 0;
+}
+#total-price {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--gold);
+}
+.total-summary p {
+    margin: 5px 0;
+    font-size: 16px;
+    color: #ccc;
+}
+#sub-total-el, #tax-el { 
+    color: var(--gold-light);
+    font-weight: bold;
+}
+
+/* ✅ زر إتمام البيع */
+#go-to-payment {
+    background: linear-gradient(135deg, #4CAF50, #2E7D32);
+    color: white;
+    font-size: 18px;
+    padding: 12px 20px;
+    margin-top: 15px;
+    width: 100%;
+    max-width: 300px;
+}
+#go-to-payment:hover {
+    transform: scale(1.05);
+}
+
+
+/* ✅ زر العودة */
+.home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gold-gradient);
+    color: black;
+    padding: 12px 20px;
+    margin: 20px 0;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: var(--transition);
+    box-shadow: 0px 4px 8px rgba(255, 215, 0, 0.3);
+    border: 1px solid black;
+}
+.home-btn:hover {
+    background: linear-gradient(135deg, #fff, #ffdd55);
+    transform: translateY(-2px) scale(1.03);
+}
+
+/* ✅ تحسينات للجوال */
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+        gap: 10px;
+    }
+    .card {
+        padding: 10px;
+        max-width: 100%; 
+    }
+    
+    .table-container table {
+        min-width: 650px;
+    }
+
+    input[type="text"], input[type="number"] {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    button {
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+}

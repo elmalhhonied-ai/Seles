@@ -1,0 +1,233 @@
+/* ✅ 1. إعدادات الصفحة الأساسية */
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #0d0d0d; /* خلفية داكنة جداً */
+    color: #f0f0f0; /* لون النص فاتح */
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* ✅ 2. الهيدر (Header) */
+header {
+    background: linear-gradient(135deg, #1a1a1a, #333);
+    padding: 20px;
+    font-size: 24px;
+    width: 100%;
+    font-weight: bold;
+    box-shadow: 0px 5px 15px rgba(255, 215, 0, 0.3);
+    border-bottom: 3px solid #FFD700; /* شريط ذهبي مميز */
+}
+
+/* ✅ 3. حاوية المحتوى الرئيسية */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start; 
+    gap: 30px;
+    padding: 30px 20px;
+    width: 100%;
+    max-width: 1200px;
+    flex-grow: 1;
+}
+
+/* ✅ 4. تصميم الكارت (Card) */
+.card {
+    background: linear-gradient(135deg, #1E1E1E, #292929);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+    min-width: 300px;
+    text-align: right;
+}
+
+/* توزيع الكروت على الصفحة */
+.add-customer-form-card {
+    max-width: 400px;
+    flex: 1 1 300px; 
+}
+
+.customer-list-card {
+    flex: 2 1 600px; /* القائمة تأخذ مساحة أكبر */
+}
+
+.card h2 {
+    color: #FFD700; 
+    border-bottom: 2px solid #FFD700;
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+/* ✅ 5. حقول الإدخال والأزرار */
+input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    box-sizing: border-box;
+    border: 1px solid #FFD700;
+    background-color: #333;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus, input[type="number"]:focus {
+    border-color: white;
+    outline: none;
+    box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+}
+
+/* أزرار الإضافة والتعديل الرئيسية */
+button, #save-edit-customer {
+    background: linear-gradient(135deg, #FFD700, #ffbb00);
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    color: black;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    box-shadow: 0px 4px 10px rgba(255, 215, 0, 0.3);
+    margin-top: 15px;
+    width: 100%; 
+}
+
+button:hover, #save-edit-customer:hover {
+    background: linear-gradient(135deg, #fff, #ffdd55);
+    transform: translateY(-2px);
+    box-shadow: 0px 6px 15px rgba(255, 215, 0, 0.5);
+}
+
+/* ✅ 6. تصميم الجدول */
+.table-container {
+    width: 100%;
+    overflow-x: auto; /* مهم جداً لتمرير الجدول أفقياً في الموبايل */
+    margin-top: 15px;
+}
+
+table {
+    min-width: 600px; /* لضمان أن الجدول لا يتكسر في الموبايل ويمرر أفقياً */
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #222;
+    border-radius: 10px;
+    overflow: hidden; 
+    direction: rtl;
+    text-align: right;
+}
+
+th, td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #444;
+    white-space: nowrap; /* منع انقسام محتوى الخلايا */
+}
+
+th {
+    background-color: #FFD700;
+    color: black;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #2b2b2b; 
+}
+
+tr:hover {
+    background-color: #3a3a3a;
+}
+
+/* أزرار الإجراءات داخل الجدول */
+.edit-btn, .delete-btn {
+    width: auto;
+    margin: 3px; 
+    padding: 6px 10px; 
+    font-size: 13px;
+    display: inline-block;
+    box-shadow: none;
+    color: white;
+}
+
+.edit-btn { background: #2ecc71; }
+.edit-btn:hover { background: #27ae60; }
+
+.delete-btn { background: #e74c3c; }
+.delete-btn:hover { background: #c0392b; }
+
+/* ✅ 7. المودال (Modal) - النافذة المنبثقة للتعديل */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1001; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%;
+    overflow: auto; 
+    background-color: rgba(0, 0, 0, 0.9); 
+    padding-top: 20px; 
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #222, #333);
+    border: 2px solid #FFD700;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5);
+    margin: 10% auto; 
+    padding: 20px;
+    width: 95%;
+    max-width: 400px;
+    text-align: right;
+}
+
+.close-btn {
+    color: #FFD700;
+    float: left;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: white;
+    text-decoration: none;
+}
+
+/* ✅ 8. زر العودة للصفحة الرئيسية */
+.home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FFD700, #ffbb00);
+    color: black;
+    padding: 12px 20px; 
+    margin-top: 30px;
+    margin-bottom: 15px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 6px 12px rgba(255, 215, 0, 0.4);
+    border: 2px solid black;
+}
+
+.home-btn:hover {
+    background: linear-gradient(135deg, #fff, #ffdd55);
+    color: black;
+    transform: translateY(-3px) scale(1.02);
+}
+
+/* ✅ 9. تحسينات الجوال (Media Queries)

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧾 سجل المبيعات والفواتير</title>
+    <link rel="stylesheet" href="sales_history.css">
+</head>
+<body>
+
+    <header>
+        <h1>🧾 سجل فواتير المبيعات</h1>
+    </header>
+
+    <main class="container">
+        
+        <div class="card full-width">
+            <h2>📋 قائمة الفواتير المنجزة</h2>
+            
+            <input type="text" id="search-invoice" placeholder="🔍 بحث برقم الفاتورة أو العميل">
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>رقم الفاتورة</th>
+                            <th>التاريخ</th>
+                            <th>العميل</th>
+                            <th>الإجمالي</th>
+                            <th>طريقة الدفع</th>
+                            <th>إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoices-list">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="invoiceModal" class="modal">
+        <div class="modal-content card" id="invoice-print-area">
+            <span class="close-btn" id="closeModal">&times;</span> 
+            <h2>فاتورة مبيعات</h2>
+            
+            <div id="invoice-details-header">
+                <p><strong>العميل:</strong> <span id="modal-client-name"></span></p>
+                <p><strong>رقم الفاتورة:</strong> <span id="modal-invoice-number"></span></p>
+                <p><strong>التاريخ:</strong> <span id="modal-invoice-date"></span></p>
+                <p><strong>طريقة الدفع:</strong> <span id="modal-payment-method"></span></p>
+            </div>
+            
+            <hr>
+            
+            <h3>محتوى الفاتورة</h3>
+            <div class="table-responsive">
+                <table id="modal-items-table">
+                    <thead>
+                        <tr>
+                            <th>المنتج</th>
+                            <th>الكمية</th>
+                            <th>السعر</th>
+                            <th>الإجمالي الفرعي</th>
+                        </tr>
+                    </thead>
+                    <tbody id="modal-invoice-items">
+                        </tbody>
+                </table>
+            </div>
+
+            <div id="invoice-summary">
+                <p>الإجمالي الفرعي: <span id="modal-sub-total">0.00</span> ج.م</p>
+                <p>الضريبة: <span id="modal-tax">0.00</span> ج.م</p>
+                <h3 class="final-total">الإجمالي الكلي: <span id="modal-final-total">0.00</span> ج.م</h3>
+                <p>المبلغ المدفوع: <span id="modal-paid-amount">0.00</span> ج.م</p>
+                <p>الباقي/المسترد: <span id="modal-change-amount">0.00</span> ج.م</p>
+            </div>
+            
+            <button id="print-invoice-btn" class="print-btn" onclick="window.print()">🖨️ طباعة الفاتورة</button>
+        </div>
+    </div>
+    
+    <footer>
+        <a href="index.html" class="home-btn">🔙 العودة للصفحة الرئيسية</a>
+    </footer>
+
+    <script src="sales_history.js"></script>
+</body>
+</html>

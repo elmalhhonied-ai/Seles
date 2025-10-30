@@ -1,0 +1,146 @@
+/* ======== استيراد الخطوط والتصميم الموحد ======== */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap');
+
+/* ======== الأساسيات والتصميم الداكن ======== */
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #111;
+    color: gold; 
+    text-align: center;
+    margin: 0;
+    padding: 20px 0;
+}
+
+/* ======== العنوان (Header) ======== */
+header {
+    background: linear-gradient(135deg, #1e1e1e, #333);
+    padding: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    color: gold;
+    box-shadow: 0px 4px 10px rgba(255, 215, 0, 0.3);
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+/* ======== الحاوية الرئيسية ======== */
+.container {
+    display: flex;
+    justify-content: center;
+    padding: 0 10px;
+}
+
+/* ======== الكارت (Card) للإعدادات ======== */
+.card {
+    background: #222; 
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+    border: 1px solid gold; 
+    box-sizing: border-box; 
+    width: 90%;
+    max-width: 500px; /* لتقييد عرض النموذج */
+    text-align: right;
+}
+
+.card h2 {
+    color: white; 
+    border-bottom: 2px solid gold;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 22px;
+}
+
+/* ======== حقول الإدخال والـ Label ======== */
+label {
+    display: block;
+    font-size: 16px;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: white;
+    font-weight: bold;
+}
+
+input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 2px solid gold;
+    background-color: #333; 
+    color: gold;
+    border-radius: 10px;
+    font-size: 16px;
+    text-align: right;
+    margin-bottom: 10px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #fff;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+}
+
+small {
+    display: block;
+    color: #aaa;
+    margin-bottom: 20px;
+    font-size: 12px;
+}
+
+/* ======== زر الحفظ ======== */
+#save-settings {
+    background: linear-gradient(135deg, gold, #ffbb00);
+    color: black;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 18px;
+    width: 100%;
+    margin-top: 25px;
+    transition: 0.3s;
+    box-shadow: 0px 4px 10px rgba(255, 215, 0, 0.4);
+}
+
+#save-settings:hover {
+    background: white;
+    color: black;
+    transform: translateY(-2px);
+}
+
+/* ✅ زر العودة للصفحة الرئيسية (Footer) */
+footer {
+    width: 100%;
+    padding: 20px 0;
+}
+.home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, gold, #ffbb00);
+    color: black;
+    padding: 14px 24px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 6px 12px rgba(255, 215, 0, 0.4);
+    border: 2px solid black;
+}
+.home-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* ======== تحسينات الجوال ======== */
+@media (max-width: 600px) {
+    .card {
+        padding: 20px;
+    }
+    #save-settings {
+        padding: 12px;
+        font-size: 16px;
+    }
+}

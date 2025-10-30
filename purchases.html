@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المشتريات</title>
+    <link rel="stylesheet" href="purchases.css">
+</head>
+<body>
+
+    <header>
+        <h1>🛍️ إدارة المشتريات</h1>
+    </header>
+
+    <main>
+        <section class="form-section">
+            <h2>➕ إضافة منتجات إلى الفاتورة</h2>
+
+            <div class="form-group">
+                <label>🏢 المورد:</label>
+                <select id="supplier-select">
+                    <option value="">🔽 اختر المورد</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>📦 اسم المنتج:</label>
+                <input type="text" id="product-name">
+            </div>
+
+            <div class="form-group">
+                <label>🔢 الباركود:</label>
+                <input type="number" id="product-barcode" pattern="[0-9]*" required>
+            </div>
+
+            <div class="form-group">
+                <label>💰 سعر الشراء:</label>
+                <input type="number" id="purchase-price">
+            </div>
+
+            <div class="form-group">
+                <label>💵 سعر البيع:</label>
+                <input type="number" id="sale-price">
+            </div>
+
+            <div class="form-group">
+                <label>📊 الكمية:</label>
+                <input type="number" id="product-quantity">
+            </div>
+
+            <div class="form-group">
+                <label>🏷️ الفئة:</label>
+                <input type="text" id="product-category">
+            </div>
+            
+            <button id="add-to-invoice" class="add-btn">➕ إضافة إلى الفاتورة</button>
+        </section>
+
+        <section class="invoice-container">
+            <h2>📜 تفاصيل الفاتورة</h2>
+            <div class="table-responsive"> <table>
+                    <thead>
+                        <tr>
+                            <th>📦 المنتج</th>
+                            <th>🔢 الباركود</th>
+                            <th>💰 سعر الشراء</th>
+                            <th>💵 سعر البيع</th>
+                            <th>📊 الكمية</th>
+                            <th>**الإجمالي**</th>
+                            <th>🏷️ الفئة</th>
+                            <th>❌ حذف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoice-list"></tbody>
+                </table>
+            </div> <button id="save-invoice" class="save-btn">💾 حفظ الفاتورة</button>
+        </section>
+
+        <section class="invoice-table-container">
+            <h2>📜 الفواتير المحفوظة</h2>
+            <div class="table-responsive"> <table>
+                    <thead>
+                        <tr>
+                            <th>📜 رقم الفاتورة</th>
+                            <th>🏢 المورد</th>
+                            <th>📅 التاريخ</th>
+                            <th>📦 المنتجات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoice-history"></tbody>
+                </table>
+            </div> </section>
+
+        <footer>
+            <a href="index.html" class="home-btn">🔙 العودة للصفحة الرئيسية</a>
+        </footer>
+    </main>
+
+    <script src="purchases.js"></script>
+
+</body>
+</html>

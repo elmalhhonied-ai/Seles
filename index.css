@@ -1,0 +1,114 @@
+/* ✅ ضبط الخط والتنسيق العام */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap');
+
+body {
+    font-family: "Cairo", sans-serif;
+    background: linear-gradient(135deg, #0d0d0d, #1a1a1a); /* خلفية متدرجة سوداء أعمق */
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh; /* لتثبيت الفوتر في الأسفل */
+}
+
+/* ✅ تصميم الهيدر (المتجر والعنوان) */
+header {
+    background: linear-gradient(135deg, #111, #333);
+    padding: 30px 20px; /* زيادة التباعد الرأسي */
+    width: 100%;
+    box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.7); /* ظل احترافي أغمق */
+}
+
+.store-info {
+    text-align: center;
+    margin: 0 auto;
+}
+
+#store-name {
+    font-size: 34px; /* حجم أكبر للاسم */
+    font-weight: 700;
+    color: #FFD700; /* اللون الذهبي */
+    margin: 0 0 5px 0;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+}
+
+.address-text {
+    font-size: 16px;
+    color: #aaa; /* لون رمادي فاتح للعنوان */
+    margin: 0;
+    font-weight: 300;
+}
+
+/* ✅ حاوية القائمة */
+.menu-container {
+    display: flex;
+    justify-content: center;
+    flex-grow: 1; /* للسماح للحاوية بالتمدد */
+    padding: 40px 20px;
+}
+
+/* ✅ شبكة القائمة */
+.menu {
+    display: grid;
+    /* 🚨 التعديل: 3 أعمدة بدلاً من 2 للمظهر الاحترافي */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 25px; /* زيادة المسافة بين العناصر */
+    max-width: 900px; /* توسيع الحاوية */
+    width: 100%;
+}
+
+/* ✅ تصميم عناصر القائمة */
+.menu-item {
+    background: #1e1e1e; /* خلفية داكنة موحدة */
+    color: white;
+    padding: 25px 15px; /* تباعد أكبر */
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 15px; /* حواف أكثر دائرية */
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid #333; /* إطار رمادي خفيف */
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.6); /* ظل احترافي */
+    transition: all 0.3s ease-in-out;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px) scale(1.03); /* حركة رفع عند المرور */
+    background: linear-gradient(135deg, #FFD700, #ffbb00); /* لون ذهبي عند التحويم */
+    color: black;
+    box-shadow: 0px 10px 20px rgba(255, 215, 0, 0.4); /* ظل ذهبي لامع */
+}
+
+/* ✅ تنسيق الفوتر */
+footer {
+    padding: 15px;
+    width: 100%;
+    background: #111;
+    color: #555;
+    font-size: 14px;
+    margin-top: auto; /* يضمن بقاءه في الأسفل */
+    border-top: 1px solid #333;
+}
+
+/* ✅ ضبط التصميم للهواتف (للأجهزة الأصغر) */
+@media (max-width: 600px) {
+    .menu {
+        /* 🚨 عمودين فقط في الهواتف */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    #store-name {
+        font-size: 28px;
+    }
+    
+    .menu-item {
+        padding: 20px 10px;
+        font-size: 16px;
+    }
+}

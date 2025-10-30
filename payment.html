@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💳 الدفع</title>
+    <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+
+    <header>
+        <h1>💳 الدفع</h1>
+    </header>
+
+    <main class="container"> 
+        <div class="card">
+            <h2>🔍 البحث عن العميل</h2>
+            <input type="text" id="search-client" placeholder="ابحث عن العميل">
+            <ul id="client-suggestions" class="suggestions"></ul> 
+            
+            <button id="add-client" class="client-btn">➕ إضافة عميل جديد</button>
+            <p style="margin-top: 15px;">✅ العميل المحدد: <span id="selected-client" style="font-weight: bold; color: #FFD700;">لم يتم التحديد</span></p>
+        </div>
+
+        <div class="card">
+            <h2>🛒 تفاصيل الطلب</h2>
+            <div class="table-responsive"> <table>
+                    <thead>
+                        <tr>
+                            <th>المنتج</th>
+                            <th>🔢 الباركود</th> <th>السعر</th>
+                            <th>الكمية</th>
+                            <th>💰 الإجمالي الفرعي</th> </tr>
+                    </thead>
+                    <tbody id="order-details"></tbody>
+                </table>
+            </div>
+
+            <div class="total-summary" style="text-align: right; margin-top: 20px;">
+                <p>الإجمالي الفرعي: <span id="sub-total-el">0.00</span> ج.م</p>
+                <p>الضريبة : <span id="tax-el">0.00</span> ج.م</p>
+            </div>
+            
+            <h3>💰 الإجمالي الكلي: <span id="total-amount">0.00</span> ج.م</h3>
+        </div>
+
+        <div class="card">
+            <h2>🤑 طريقة الدفع والمبلغ</h2>
+            
+            <div style="margin-bottom: 20px; display: flex; justify-content: center; gap: 20px;">
+                <label>
+                    <input type="radio" name="payment-method" value="cash" checked> نقدًا
+                </label>
+                <label>
+                    <input type="radio" name="payment-method" value="visa"> بطاقة فيزا
+                </label>
+            </div>
+
+            <h3>💵 المبلغ المدفوع</h3>
+            <input type="number" id="paid-amount" placeholder="ادخل المبلغ المدفوع">
+            <p>💲 المتبقي/المسترد: <span id="remaining-amount" style="font-weight: bold; color: #FFD700;">0.00</span> ج.م</p>
+
+            <button id="confirm-payment">✅ إتمام الدفع</button>
+        </div>
+
+        <footer>
+            <a href="sales.html" class="home-btn">🔙 العودة لصفحة البيع</a>
+        </footer>
+    </main>
+
+    <script src="payment.js"></script>
+</body>
+</html>

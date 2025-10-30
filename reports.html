@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التقارير</title>
+    <link rel="stylesheet" href="reports.css">
+</head>
+<body>
+
+    <header>📊 التقارير المالية والإدارية</header>
+
+    <div class="container">
+
+        <div class="card profit-card">
+            <h2>💰 تقرير الأرباح (الخلاصة)</h2>
+            <div class="profit-summary">
+                
+                <p>الإيرادات الكلية (المبيعات): <span id="gross-revenue" class="total">0.00 ج.م</span></p>
+                <p>تكلفة البضاعة المباعة: <span id="cost-of-goods-sold" class="total">0.00 ج.م</span></p>
+                
+                <p class="profit-highlight">✨ إجمالي الربح: <span id="gross-profit-amount">0.00 ج.م</span></p>
+                
+                <hr>
+
+                <p>إجمالي المصروفات التشغيلية: <span id="total-expenses-profit" class="total">0.00 ج.م</span></p>
+                
+                <p class="profit-highlight net-profit">💸 صافي الربح: <span id="net-profit-amount">0.00 ج.م</span></p>
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>تقرير المشتريات</h2>
+            <input type="text" id="search-invoices" onkeyup="searchTable('invoices-table', this.value)" placeholder="🔍 ابحث عن منتج">
+            <div class="table-responsive">
+                <table id="invoices-table">
+                    <thead>
+                        <tr>
+                            <th>المنتج</th>
+                            <th>سعر الشراء</th>
+                            <th>الكمية</th>
+                            <th>إجمالي التكلفة</th>
+                            <th>المورد</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoices-list"></tbody>
+                </table>
+            </div>
+            <p class="total">📦 إجمالي الكمية: <span id="total-invoices-quantity">0</span></p>
+            <p class="total">💰 إجمالي التكلفة: <span id="total-invoices-price">0 ج.م</span></p>
+        </div>
+
+        <div class="card">
+            <h2>تقرير المبيعات</h2>
+            <input type="text" id="search-sales" onkeyup="searchTable('sales-table', this.value)" placeholder="🔍 ابحث عن منتج">
+            <div class="table-responsive">
+                <table id="sales-table">
+                    <thead>
+                        <tr>
+                            <th>المنتج</th>
+                            <th>متوسط السعر</th>
+                            <th>الكمية المباعة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sales-list"></tbody>
+                </table>
+            </div>
+            <p class="total">📦 إجمالي الكمية: <span id="total-sales-quantity">0</span></p>
+            <p class="total">💰 إجمالي الإيرادات: <span id="total-sales-price">0 ج.م</span></p>
+        </div>
+
+        <div class="card">
+            <h2>تقرير المصروفات</h2>
+            <input type="text" id="search-expenses" onkeyup="searchTable('expenses-table', this.value)" placeholder="🔍 ابحث عن مصروف">
+            <div class="table-responsive">
+                <table id="expenses-table">
+                    <thead>
+                        <tr>
+                            <th>التفاصيل</th>
+                            <th>المبلغ</th>
+                            <th>التصنيف</th>
+                            <th>التاريخ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expenses-list"></tbody>
+                </table>
+            </div>
+            <p class="total">💰 إجمالي المصروفات: <span id="total-expenses">0 ج.م</span></p>
+        </div>
+
+    </div>
+
+    <footer>
+        <a href="index.html" class="home-btn">🔙 العودة للصفحة الرئيسية</a>
+    </footer>
+
+    <script src="reports.js"></script>
+</body>
+</html>

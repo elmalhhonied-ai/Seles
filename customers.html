@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👥 إدارة العملاء</title>
+    <link rel="stylesheet" href="customers.css">
+</head>
+<body>
+
+    <header>
+        <h1>👥 إدارة العملاء</h1>
+    </header>
+
+    <main class="container"> 
+        <div class="card add-customer-form-card"> 
+            <h2>➕ إضافة عميل جديد</h2>
+            <input type="text" id="customer-name" placeholder="🔤 اسم العميل">
+            <input type="text" id="customer-phone" placeholder="📞 رقم الهاتف">
+            <input type="text" id="customer-email" placeholder="🌍 العنوان">
+            <input type="text" id="customer-barcode" placeholder="🔑 رمز تعريف العميل / الباركود"> 
+            <button id="add-customer">✅ إضافة العميل</button>
+        </div>
+
+        <div class="card customer-list-card"> 
+            <h2>📋 قائمة العملاء</h2>
+            
+            <div style="margin-bottom: 20px;">
+                <input type="text" id="search-customer-input" placeholder="🔍 ابحث بالاسم أو الهاتف أو الباركود..." style="width: 100%;">
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>إجراء</th>
+                            <th>الباركود/الكود</th>
+                            <th>العنوان</th>
+                            <th>رقم الهاتف</th>
+                            <th>الاسم</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customers-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer>
+            <a href="index.html" class="home-btn">🔙 العودة للصفحة الرئيسية</a>
+        </footer>
+    </main>
+    
+    <div id="editModal" class="modal">
+        <div class="modal-content card">
+            <span class="close-btn" id="closeModal">&times;</span> 
+            <h2>✏️ تعديل بيانات العميل</h2>
+            
+            <input type="hidden" id="edit-customer-index"> 
+            
+            <input type="text" id="edit-customer-name" placeholder="🔤 اسم العميل">
+            <input type="text" id="edit-customer-phone" placeholder="📞 رقم الهاتف"> 
+            <input type="text" id="edit-customer-email" placeholder="🌍 العنوان">
+            <input type="text" id="edit-customer-barcode" placeholder="🔑 رمز تعريف العميل / الباركود">
+            
+            <button id="save-edit-customer">💾 حفظ التعديلات</button>
+        </div>
+    </div>
+
+    <script src="customers.js"></script>
+</body>
+</html>

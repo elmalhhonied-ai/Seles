@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البيع</title>
+    <link rel="stylesheet" href="sales.css">
+</head>
+<body>
+
+    <header>
+        <h1>🛒 صفحة البيع</h1>
+    </header>
+
+    <main class="container">
+        
+        <div class="card">
+            <h2>📦 المنتجات المتاحة</h2>
+            
+            <form id="barcode-form" onsubmit="return false;">
+                <div style="margin-bottom: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+                    
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="بحث بالاسم..." 
+                        style="max-width: 250px; flex-grow: 1;"
+                    >
+                    
+                    <input 
+                        type="text" 
+                        id="barcode-input" 
+                        placeholder="مسح الباركود هنا..." 
+                        style="max-width: 250px; flex-grow: 1;"
+                        autofocus 
+                    >
+                </div>
+            </form>
+            
+            <div class="table-responsive">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>📦 المنتج</th>
+                                <th>🔢 الباركود</th> <th>💵 السعر</th>
+                                <th>📊 الكمية المتاحة</th> <th>➕ إضافة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-list"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>🛍️ سلة المبيعات</h2>
+            
+            <div class="table-responsive">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>📦 المنتج</th>
+                                <th>🔢 الباركود</th> <th>💵 السعر</th>
+                                <th>📊 الكمية</th>
+                                <th>💰 الإجمالي الفرعي</th> <th>❌ حذف</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart-list"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="total-summary" style="text-align: right; margin-top: 20px;">
+                <p>الإجمالي الفرعي: <span id="sub-total-el">0.00</span> ج.م</p>
+                <p>الضريبة : <span id="tax-el">0.00</span> ج.م</p>
+            </div>
+            
+            <h3>💰 الإجمالي الكلي: <span id="total-price">0.00</span> ج.م</h3>
+
+            <button id="go-to-payment">💳 إتمام البيع</button>
+        </div>
+        
+        <footer>
+            <a href="index.html" class="home-btn">🔙 العودة للصفحة الرئيسية</a>
+        </footer>
+    </main>
+
+    <script src="sales.js"></script>
+</body>
+</html>
